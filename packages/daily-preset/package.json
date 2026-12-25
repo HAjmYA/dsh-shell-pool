@@ -1,0 +1,18 @@
+{
+  "name": "@local/dsh-daily-preset",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "AI-generated. Daily general-purpose preset: lightweight resident tool face backed by the pooled confined pwsh shell. Standard/cordis unchanged.",
+  "files": [
+    "cordis.patch.yml",
+    "README.md",
+    "package.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

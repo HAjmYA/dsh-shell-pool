@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Shell pool",
+    "description": "Keeps pre-warmed, sandbox-confined PowerShell terminals per session and reuses them across stateless commands, while stateful commands keep their state in a bound shell. Windows only; provides the shellPool service and does not replace the built-in pwsh tool by itself."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "受限终端池",
+    "description": "为每个会话维护预热的沙箱受限 PowerShell 终端，在无状态命令间复用，并让有状态命令在绑定终端中保留状态。仅支持 Windows；本插件提供 shellPool 服务，不单独替换内置 pwsh 工具。"
+  }
+}

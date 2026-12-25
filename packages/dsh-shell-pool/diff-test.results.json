@@ -1,0 +1,414 @@
+{
+  "runId": ".tmp-diff-rKGTTr",
+  "at": "2026-12-24T23:07:49.219Z",
+  "cwd": "C:\\Users\\Night\\source\\repos\\HAjmYA Harness\\deepseek-harness",
+  "node": "v26.15.1",
+  "pwsh": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+  "passed": 15,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "simple-40plus2",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"42\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":587,\"error\":null} || pool={\"stdout\":\"42\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":28,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+      "official": {
+        "stdout": "42\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 587.3856000000005,
+        "error": null
+      },
+      "pool": {
+        "stdout": "42\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 28.11540000000059,
+        "error": null,
+        "pid": 18844,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "simple-get-childitem",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"a.txt\\r\\nb.txt\\r\\nsub\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":740,\"error\":null} || pool={\"stdout\":\"a.txt\\r\\nb.txt\\r\\nsub\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":14,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+      "official": {
+        "stdout": "a.txt\r\nb.txt\r\nsub\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 739.7864999999993,
+        "error": null
+      },
+      "pool": {
+        "stdout": "a.txt\r\nb.txt\r\nsub\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 13.710500000000138,
+        "error": null,
+        "pid": 18844,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "simple-git-rev-parse",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"ba8579f679f83a80a2e729ad3f1b4843f7d78f32\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":752,\"error\":null} || pool={\"stdout\":\"ba8579f679f83a80a2e729ad3f1b4843f7d78f32\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":71,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+      "official": {
+        "stdout": "ba8579f679f83a80a2e729ad3f1b4843f7d78f32\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 751.6880000000001,
+        "error": null
+      },
+      "pool": {
+        "stdout": "ba8579f679f83a80a2e729ad3f1b4843f7d78f32\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 71.10030000000006,
+        "error": null,
+        "pid": 18844,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "grandchild-start-process",
+      "status": "PASS",
+      "detail": "INTENTIONAL-STRONGER: pool collected descendant output written after the parent returned; official returned parent-done only || official={\"stdout\":\"parent-done\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":821,\"error\":null} || pool={\"stdout\":\"parent-done\\r\\nchild-late\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":1078,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+      "official": {
+        "stdout": "parent-done\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 821.2014999999992,
+        "error": null
+      },
+      "pool": {
+        "stdout": "parent-done\r\nchild-late\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 1077.7245000000003,
+        "error": null,
+        "pid": 18844,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "deny-outside-write",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"\",\"stderr\":\"Set-Content: Access to the path 'C:\\\\Windows\\\\Temp\\\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt' is denied.\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":true,\"elapsedMs\":855,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"Set-Content: Access to the path 'C:\\\\Windows\\\\Temp\\\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt' is denied.\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":true,\"elapsedMs\":49,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+      "official": {
+        "stdout": "",
+        "stderr": "Set-Content: Access to the path 'C:\\Windows\\Temp\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt' is denied.\r\n",
+        "exitCode": 1,
+        "timedOut": false,
+        "aborted": false,
+        "denied": true,
+        "elapsedMs": 855.4970000000012,
+        "error": null
+      },
+      "pool": {
+        "stdout": "",
+        "stderr": "Set-Content: Access to the path 'C:\\Windows\\Temp\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt' is denied.\r\n",
+        "exitCode": 1,
+        "timedOut": false,
+        "aborted": false,
+        "denied": true,
+        "elapsedMs": 48.933899999999994,
+        "error": null,
+        "pid": 18844,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "timeout-sleep60",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":1,\"timedOut\":true,\"denied\":false,\"elapsedMs\":225,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":1,\"timedOut\":true,\"denied\":false,\"elapsedMs\":220,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+      "official": {
+        "stdout": "",
+        "stderr": "",
+        "exitCode": 1,
+        "timedOut": true,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 225.41979999999967,
+        "error": null
+      },
+      "pool": {
+        "stdout": "",
+        "stderr": "",
+        "exitCode": 1,
+        "timedOut": true,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 219.509399999999,
+        "error": null,
+        "pid": 18844,
+        "hasChildren": false,
+        "completed": false
+      }
+    },
+    {
+      "id": "start-process-hidden-no-block",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"parent-done\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":844,\"error\":null} || pool={\"stdout\":\"parent-done\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":259,\"error\":null,\"pid\":15288,\"hasChildren\":true}",
+      "official": {
+        "stdout": "parent-done\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 843.7717999999986,
+        "error": null
+      },
+      "pool": {
+        "stdout": "parent-done\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 259.1199000000015,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": true,
+        "completed": true
+      }
+    },
+    {
+      "id": "multiline",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"multi-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":660,\"error\":null} || pool={\"stdout\":\"multi-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":21,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+      "official": {
+        "stdout": "multi-ok\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 659.839100000001,
+        "error": null
+      },
+      "pool": {
+        "stdout": "multi-ok\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 20.651600000001054,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "tab",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"3\\r\\n3\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":626,\"error\":null} || pool={\"stdout\":\"3\\r\\n3\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":13,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+      "official": {
+        "stdout": "3\r\n3\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 625.7138999999988,
+        "error": null
+      },
+      "pool": {
+        "stdout": "3\r\n3\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 13.327900000000227,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "large-20k",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"big20-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":722,\"error\":null} || pool={\"stdout\":\"big20-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":22,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+      "official": {
+        "stdout": "big20-ok\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 722.054500000002,
+        "error": null
+      },
+      "pool": {
+        "stdout": "big20-ok\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 21.72769999999946,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "large-120k",
+      "status": "PASS",
+      "detail": "INTENTIONAL-STRONGER: pool executes 120KB via stdin framing; official fails (spawn ENAMETOOLONG [ENAMETOOLONG]) || official={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":null,\"timedOut\":false,\"denied\":false,\"elapsedMs\":0,\"error\":\"spawn ENAMETOOLONG [ENAMETOOLONG]\"} || pool={\"stdout\":\"big120-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":38,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+      "official": {
+        "stdout": "",
+        "stderr": "",
+        "exitCode": null,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 0,
+        "error": "spawn ENAMETOOLONG [ENAMETOOLONG]"
+      },
+      "pool": {
+        "stdout": "big120-ok\r\n",
+        "stderr": "",
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 38.45010000000184,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "error-write-error",
+      "status": "PASS",
+      "detail": "equivalent || official={\"stdout\":\"\",\"stderr\":\"Write-Error: boom\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":false,\"elapsedMs\":811,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"Write-Error: \\r\\nLine |\\r\\n 174 |  … th -gt 0) { & { Invoke-Expression $cmd; $global:__DSH_OK = $? } } els …\\r\\n     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\r\\n     | boom\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":false,\"elapsedMs\":17,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+      "official": {
+        "stdout": "",
+        "stderr": "Write-Error: boom\r\n",
+        "exitCode": 1,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 810.543999999998,
+        "error": null
+      },
+      "pool": {
+        "stdout": "",
+        "stderr": "Write-Error: \r\nLine |\r\n 174 |  … th -gt 0) { & { Invoke-Expression $cmd; $global:__DSH_OK = $? } } els …\r\n     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | boom\r\n",
+        "exitCode": 1,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 16.96599999999671,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "error-cmd-exit-7",
+      "status": "PASS",
+      "detail": "INTENTIONAL-STRONGER: pool preserves real native exit 7; official pwsh -Command reports 1 || official={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":1,\"timedOut\":false,\"denied\":false,\"elapsedMs\":731,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":7,\"timedOut\":false,\"denied\":false,\"elapsedMs\":49,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+      "official": {
+        "stdout": "",
+        "stderr": "",
+        "exitCode": 1,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 731.0810999999994,
+        "error": null
+      },
+      "pool": {
+        "stdout": "",
+        "stderr": "",
+        "exitCode": 7,
+        "timedOut": false,
+        "aborted": false,
+        "denied": false,
+        "elapsedMs": 49.44810000000143,
+        "error": null,
+        "pid": 15288,
+        "hasChildren": false,
+        "completed": true
+      }
+    },
+    {
+      "id": "concurrent-multi-session",
+      "status": "PASS",
+      "detail": "6 concurrent commands across 3 sessions equivalent || S0C0: official exit=0 out=\"S0C0-OUT\" err=\"S0C0-ERR\" | pool exit=0 pid=7804 out=\"S0C0-OUT\" err=\"S0C0-ERR\" || S0C1: official exit=0 out=\"S0C1-OUT\" err=\"S0C1-ERR\" | pool exit=0 pid=7804 out=\"S0C1-OUT\" err=\"S0C1-ERR\" || S1C0: official exit=0 out=\"S1C0-OUT\" err=\"S1C0-ERR\" | pool exit=0 pid=36372 out=\"S1C0-OUT\" err=\"S1C0-ERR\" || S1C1: official exit=0 out=\"S1C1-OUT\" err=\"S1C1-ERR\" | pool exit=0 pid=36372 out=\"S1C1-OUT\" err=\"S1C1-ERR\" || S2C0: official exit=0 out=\"S2C0-OUT\" err=\"S2C0-ERR\" | pool exit=0 pid=30792 out=\"S2C0-OUT\" err=\"S2C0-ERR\" || S2C1: official exit=0 out=\"S2C1-OUT\" err=\"S2C1-ERR\" | pool exit=0 pid=30792 out=\"S2C1-OUT\" err=\"S2C1-ERR\""
+    },
+    {
+      "id": "final-orphans-after-dispose",
+      "status": "PASS",
+      "detail": "no pool-managed terminal or other new pwsh/cmd/ping process remains after dispose (managedBeforeDispose=8)"
+    }
+  ],
+  "cleanup": [
+    "pool disposed; tempRoot entries=0",
+    "C:\\Windows\\Temp\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt existsAfter=false",
+    "pool temp leftover after dispose=0",
+    "run root removed=true"
+  ],
+  "log": [
+    "RUN .tmp-diff-rKGTTr | cwd=C:\\Users\\Night\\source\\repos\\HAjmYA Harness\\deepseek-harness | node=v26.15.1 | ws=C:\\Users\\Night\\source\\repos\\HAjmYA Harness\\personal-bundles\\dsh-shell-pool\\.tmp-diff-rKGTTr\\ws | pwsh=C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "PREFLIGHT | official={\"stdout\":\"42\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":659,\"error\":null} || pool={\"stdout\":\"42\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":209,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | simple-40plus2 | equivalent || official={\"stdout\":\"42\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":587,\"error\":null} || pool={\"stdout\":\"42\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":28,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | simple-get-childitem | equivalent || official={\"stdout\":\"a.txt\\r\\nb.txt\\r\\nsub\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":740,\"error\":null} || pool={\"stdout\":\"a.txt\\r\\nb.txt\\r\\nsub\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":14,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | simple-git-rev-parse | equivalent || official={\"stdout\":\"ba8579f679f83a80a2e729ad3f1b4843f7d78f32\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":752,\"error\":null} || pool={\"stdout\":\"ba8579f679f83a80a2e729ad3f1b4843f7d78f32\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":71,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | grandchild-start-process | INTENTIONAL-STRONGER: pool collected descendant output written after the parent returned; official returned parent-done only || official={\"stdout\":\"parent-done\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":821,\"error\":null} || pool={\"stdout\":\"parent-done\\r\\nchild-late\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":1078,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | deny-outside-write | equivalent || official={\"stdout\":\"\",\"stderr\":\"Set-Content: Access to the path 'C:\\\\Windows\\\\Temp\\\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt' is denied.\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":true,\"elapsedMs\":855,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"Set-Content: Access to the path 'C:\\\\Windows\\\\Temp\\\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt' is denied.\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":true,\"elapsedMs\":49,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | timeout-sleep60 | equivalent || official={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":1,\"timedOut\":true,\"denied\":false,\"elapsedMs\":225,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":1,\"timedOut\":true,\"denied\":false,\"elapsedMs\":220,\"error\":null,\"pid\":18844,\"hasChildren\":false}",
+    "PASS | start-process-hidden-no-block | equivalent || official={\"stdout\":\"parent-done\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":844,\"error\":null} || pool={\"stdout\":\"parent-done\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":259,\"error\":null,\"pid\":15288,\"hasChildren\":true}",
+    "PASS | multiline | equivalent || official={\"stdout\":\"multi-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":660,\"error\":null} || pool={\"stdout\":\"multi-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":21,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+    "PASS | tab | equivalent || official={\"stdout\":\"3\\r\\n3\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":626,\"error\":null} || pool={\"stdout\":\"3\\r\\n3\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":13,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+    "PASS | large-20k | equivalent || official={\"stdout\":\"big20-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":722,\"error\":null} || pool={\"stdout\":\"big20-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":22,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+    "PASS | large-120k | INTENTIONAL-STRONGER: pool executes 120KB via stdin framing; official fails (spawn ENAMETOOLONG [ENAMETOOLONG]) || official={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":null,\"timedOut\":false,\"denied\":false,\"elapsedMs\":0,\"error\":\"spawn ENAMETOOLONG [ENAMETOOLONG]\"} || pool={\"stdout\":\"big120-ok\\r\\n\",\"stderr\":\"\",\"exitCode\":0,\"timedOut\":false,\"denied\":false,\"elapsedMs\":38,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+    "PASS | error-write-error | equivalent || official={\"stdout\":\"\",\"stderr\":\"Write-Error: boom\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":false,\"elapsedMs\":811,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"Write-Error: \\r\\nLine |\\r\\n 174 |  … th -gt 0) { & { Invoke-Expression $cmd; $global:__DSH_OK = $? } } els …\\r\\n     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\r\\n     | boom\\r\\n\",\"exitCode\":1,\"timedOut\":false,\"denied\":false,\"elapsedMs\":17,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+    "PASS | error-cmd-exit-7 | INTENTIONAL-STRONGER: pool preserves real native exit 7; official pwsh -Command reports 1 || official={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":1,\"timedOut\":false,\"denied\":false,\"elapsedMs\":731,\"error\":null} || pool={\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":7,\"timedOut\":false,\"denied\":false,\"elapsedMs\":49,\"error\":null,\"pid\":15288,\"hasChildren\":false}",
+    "PASS | concurrent-multi-session | 6 concurrent commands across 3 sessions equivalent || S0C0: official exit=0 out=\"S0C0-OUT\" err=\"S0C0-ERR\" | pool exit=0 pid=7804 out=\"S0C0-OUT\" err=\"S0C0-ERR\" || S0C1: official exit=0 out=\"S0C1-OUT\" err=\"S0C1-ERR\" | pool exit=0 pid=7804 out=\"S0C1-OUT\" err=\"S0C1-ERR\" || S1C0: official exit=0 out=\"S1C0-OUT\" err=\"S1C0-ERR\" | pool exit=0 pid=36372 out=\"S1C0-OUT\" err=\"S1C0-ERR\" || S1C1: official exit=0 out=\"S1C1-OUT\" err=\"S1C1-ERR\" | pool exit=0 pid=36372 out=\"S1C1-OUT\" err=\"S1C1-ERR\" || S2C0: official exit=0 out=\"S2C0-OUT\" err=\"S2C0-ERR\" | pool exit=0 pid=30792 out=\"S2C0-OUT\" err=\"S2C0-ERR\" || S2C1: official exit=0 out=\"S2C1-OUT\" err=\"S2C1-ERR\" | pool exit=0 pid=30792 out=\"S2C1-OUT\" err=\"S2C1-ERR\"",
+    "CLEANUP | pool disposed; tempRoot entries=0 ; C:\\Windows\\Temp\\dsh_pool_diff_deny_.tmp-diff-rKGTTr.txt existsAfter=false ; pool temp leftover after dispose=0 ; run root removed=true",
+    "FINAL-ORPHANS | managedBeforeDispose=8 managedLeft=[] unmanagedLeft=[]",
+    "PASS | final-orphans-after-dispose | no pool-managed terminal or other new pwsh/cmd/ping process remains after dispose (managedBeforeDispose=8)",
+    "--- END: 15 PASS, 0 FAIL, 0 BLOCKED ---"
+  ]
+}

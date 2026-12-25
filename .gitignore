@@ -1,0 +1,12 @@
+# Dependencies (never committed; each package resolves peers from the DSH installation)
+node_modules/
+
+# Verification and debug logs are kept outside the repository; VERIFICATION.md records the results.
+*.log
+
+# Temporary test roots, run roots and probe files created by the test scripts.
+.tmp-*
+
+# Development checkout of DeepSeek Harness used by the test scripts.
+# The scripts resolve it as <repo-root>/deepseek-harness.
+deepseek-harness/

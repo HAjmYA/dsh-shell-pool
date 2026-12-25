@@ -1,0 +1,37 @@
+{
+  "name": "@local/dsh-tool-pwsh-pool",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "AI-generated. Pooled pwsh tool for DeepSeek Harness: runs stateless commands through @local/dsh-shell-pool with per-Session sandbox policy and Session-log attribution.",
+  "exports": {
+    ".": "./index.ts",
+    "./render": "./render.ts",
+    "./lifecycle": "./lifecycle.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.ts",
+    "render.ts",
+    "lifecycle.ts",
+    "cordis.patch.yml",
+    "tool.spec.ts",
+    "VERIFICATION.md",
+    "README.md",
+    "package.json"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-tools": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-sandbox": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-shell": "0.4.0-alpha.1",
+    "@local/dsh-shell-pool": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

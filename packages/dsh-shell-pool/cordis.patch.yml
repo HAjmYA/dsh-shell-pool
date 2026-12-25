@@ -1,0 +1,7 @@
+# Bundle patch: insert the shell-pool Host plugin row.
+# The plugin provides `shellPool` (not `ctx.shell`); swapping the shell
+# provider and mounting it into a preset is done by the host integration.
+- insert:
+    - id: dsh-shell-pool
+      name: '@local/dsh-shell-pool'
+      config: {}

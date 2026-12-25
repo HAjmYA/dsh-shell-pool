@@ -1,0 +1,6 @@
+# Bundle patch: make the pooled pwsh tool package available for preset mounting.
+# This bundle intentionally registers NOTHING globally and does NOT disable the
+# upstream tool-pwsh. The daily preset mounts @local/dsh-tool-pwsh-pool inside its
+# own plugins list, so standard/cordis keep the original tool-pwsh untouched.
+# Installing this bundle only makes the package resolvable by name.
+[]
