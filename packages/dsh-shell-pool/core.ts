@@ -58,6 +58,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createInstalledWin32 } from './win32-compat.ts'
 
 /**
  * Shell isolation actually used for a command. `reset` and `subshell` are the
@@ -939,8 +940,8 @@ export interface RepoModules {
   processMod: any
   helpers: any
   koffi: any
-  /** `'package'`: package-name subpath imports; `'root'`: dshRoot fallback. */
-  source: 'package' | 'root'
+  /** `'package'`: package-name subpath imports; `'installed'`: installed lib roots + local compat; `'root'`: dshRoot fallback. */
+  source: 'package' | 'installed' | 'root'
 }
 
 /**
@@ -971,12 +972,13 @@ export const PACKAGE_MODULE_SPECIFIERS = {
  * resolver is a last attempt for environments that hoist dependencies.
  */
 function loadKoffiBesideWin32Package(): any {
-  try {
-    const packageJsonUrl = import.meta.resolve('@deepseek-ai/dsh-win32-process/package.json')
-    return createRequire(packageJsonUrl)('koffi')
-  } catch {
-    return createRequire(import.meta.url)('koffi')
+  for (const specifier of ['@deepseek-ai/dsh-win32-process/package.json', '@deepseek-ai/dsh-sandbox-windows-acl/package.json']) {
+    try {
+      const packageJsonUrl = import.meta.resolve(specifier)
+      return createRequire(packageJsonUrl)('koffi')
+    } catch { /* try the next installed package that depends on koffi */ }
   }
+  return createRequire(import.meta.url)('koffi')
 }
 
 /**
@@ -1024,6 +1026,28 @@ async function loadPackageModules(): Promise<RepoModules> {
   return { acl, ffi, abi, processMod, helpers, koffi, source: 'package' }
 }
 
+/**
+ * Installed-DSH loader. The packaged app ships compiled `lib/index.js` files
+ * inside `app.asar`; its `src/*.ts` subpaths cannot be imported there because
+ * Node 24 refuses to strip types for files under `node_modules`. The root
+ * exports provide AclSandbox plus the public Win32 bindings; the unpublished
+ * internal helpers are reproduced in `win32-compat.ts`.
+ */
+async function loadInstalledModules(): Promise<RepoModules> {
+  const acl = await import('@deepseek-ai/dsh-sandbox-windows-acl')
+  const koffi = loadKoffiBesideWin32Package()
+  const compat = createInstalledWin32(koffi)
+  return {
+    acl,
+    ffi: compat.ffi,
+    abi: compat.abi,
+    processMod: compat.processMod,
+    helpers: compat.helpers,
+    koffi,
+    source: 'installed',
+  }
+}
+
 /** Development fallback: load the same sources from a DSH checkout. */
 async function loadRepoModules(dshRoot: string): Promise<RepoModules> {
   const url = (relative: string): string => pathToFileURL(join(dshRoot, relative)).href
@@ -1052,19 +1076,27 @@ async function loadRepo(dshRoot: string | undefined): Promise<RepoModules> {
   const cached = repoCache.get(cacheKey)
   if (cached !== undefined) return cached
   const task = (async () => {
+    let packageError: unknown
     try {
       return await loadPackageModules()
-    } catch (packageError) {
-      const fallbackRoot = dshRoot ?? DEFAULT_DSH_ROOT
-      try {
-        return await loadRepoModules(fallbackRoot)
-      } catch (rootError) {
-        throw new AggregateError(
-          [packageError, rootError],
-          `shell pool: cannot load DSH sandbox modules by package name (${Object.values(PACKAGE_MODULE_SPECIFIERS).join(', ')}) or from fallback dshRoot ${fallbackRoot}; `
-            + `package error: ${messageOf(packageError)}; fallback error: ${messageOf(rootError)}`,
-        )
-      }
+    } catch (error) {
+      packageError = error
+    }
+    let installedError: unknown
+    try {
+      return await loadInstalledModules()
+    } catch (error) {
+      installedError = error
+    }
+    const fallbackRoot = dshRoot ?? DEFAULT_DSH_ROOT
+    try {
+      return await loadRepoModules(fallbackRoot)
+    } catch (rootError) {
+      throw new AggregateError(
+        [packageError, installedError, rootError],
+        `shell pool: cannot load DSH sandbox modules from source subpaths (${Object.values(PACKAGE_MODULE_SPECIFIERS).join(', ')}), from installed package roots, or from fallback dshRoot ${fallbackRoot}; `
+          + `source error: ${messageOf(packageError)}; installed error: ${messageOf(installedError)}; fallback error: ${messageOf(rootError)}`,
+      )
     }
   })()
   repoCache.set(cacheKey, task)

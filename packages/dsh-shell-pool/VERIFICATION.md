@@ -15,6 +15,12 @@
 | `diff-test.ts` | **15 PASS / 0 FAIL / 0 BLOCKED** | 官方 `SandboxPwshExecutor` 与池的差分对照：14 个用例 + 1 项 dispose 后残留检查 |
 | `tool.spec.ts`（工具包） | **92 PASS / 0 FAIL** | 工具插件单元测试与真实池集成，详见[工具包 VERIFICATION.md](../dsh-tool-pwsh-pool/VERIFICATION.md) |
 
+### 安装版（Desktop `app.asar`）验证
+
+上述源码检出环境用 `tsx` 加载 `.ts`。安装版 DSH Desktop `0.4.0-alpha.1` 的包位于 `app.asar` 的 `node_modules` 下，Node 24 不允许对 `node_modules` 内的 `.ts` 做类型剥离，因此安装版改为从包根 `lib/index.js` 导入（`AclSandbox` 等），并由 `win32-compat.ts` 按 DSH 的 MIT 源码补齐未导出的 Win32 常量与内部辅助函数。
+
+在安装版 Electron 的 Node v24.22.3 下直接对 `app.asar` 的包运行池做过验证：`40+2` 返回 `42`，`Get-ChildItem` 输出正确，超时后子进程被终止、下一条命令改用新的 bound 终端。随后在真实「日常」会话中运行 27 次 `pwsh` 调用，全部成功（`isError=false`），覆盖连续短命令复用、状态隔离、沙箱拒绝、孙进程输出、超时杀树、隐藏子进程与有状态命令。
+
 ## 与官方执行器的等价性验证
 
 **差分测试**：在同一 workspace、同一 `pwsh` 路径下，对每个用例先运行官方 `SandboxPwshExecutor`，再运行池，比较 stdout、stderr、退出码、`timedOut`、沙箱拒绝分类与进程残留。用例覆盖简单表达式、文件列举、原生程序、越界写拒绝、超时、隐藏窗口 `Start-Process`、多行脚本、tab、20KB 与 120KB 命令、错误流、原生退出码以及 3 个会话各 2 条并发命令。

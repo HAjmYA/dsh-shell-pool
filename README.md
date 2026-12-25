@@ -50,6 +50,8 @@ dsh plugin --profile <profile> add <repo>/packages/daily-preset
 
 [`diff-test.results.json`](packages/dsh-shell-pool/diff-test.results.json) 是保留的机器可读证据；原始 `.log` 不分发。验证方法、覆盖范围与验证边界见[池包 VERIFICATION.md](packages/dsh-shell-pool/VERIFICATION.md)与[工具包 VERIFICATION.md](packages/dsh-tool-pwsh-pool/VERIFICATION.md)。
 
+安装版 DSH Desktop（`app.asar`，Electron 内置 Node v24）下也已验证：池核心改从包根 `lib` 导出加载沙箱模块，并补齐安装版未导出的 Win32 内部辅助；真实「日常」会话 27 次 `pwsh` 调用全部成功。详见池包 `VERIFICATION.md` 的“安装版验证”一节。
+
 ### 有意保留的差异
 
 - **孙进程输出更完整**：父命令返回后由 `-NoNewWindow` 孙进程写出的输出会被收齐；官方只返回父命令自己的输出。
